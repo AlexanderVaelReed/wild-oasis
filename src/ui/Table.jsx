@@ -11,7 +11,7 @@ const StyledTable = styled.div`
 
 const CommonRow = styled.header`
   display: grid;
-  grid-template-columns: ${(props) => props.columns};
+  grid-template-columns: var(--columns, 1fr);
   column-gap: 2.4rem;
   align-items: center;
   transition: none;
@@ -57,3 +57,44 @@ const Empty = styled.p`
   text-align: center;
   margin: 2.4rem;
 `;
+
+function Table({ columns, children }) {
+  return (
+    <StyledTable role="table" style={{ "--columns": columns }}>
+      {children}
+    </StyledTable>
+  );
+}
+
+function Header({ children }) {
+  return (
+    <StyledHeader role="row">
+      {children}
+    </StyledHeader>
+  );
+}
+
+function Body({ data, render }) {
+  if (!data.length) return <Empty>No data to show at the moment</Empty>;
+
+  return <StyledBody>{data.map(render)}</StyledBody>;
+}
+
+function Row({ children, ...props }) {
+  return (
+    <StyledRow role="row" {...props}>
+      {children}
+    </StyledRow>
+  );
+}
+
+function TableFooter({ children }) {
+  return <Footer>{children}</Footer>;
+}
+
+Table.Header = Header;
+Table.Body = Body;
+Table.Row = Row;
+Table.Footer = TableFooter;
+
+export default Table;

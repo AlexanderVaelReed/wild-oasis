@@ -7,7 +7,7 @@ function Cabins() {
 useEffect(function() {
  getCabins().then((data) => {
     console.log(data);
-    
+  
   });
 }, []);
 

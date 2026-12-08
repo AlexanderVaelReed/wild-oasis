@@ -57,7 +57,7 @@ function CabinRow({ cabin }) {
  const {isLoading: isDeleting, mutate} = useMutation({
     mutationFn: (id) => deleteCabin(id),
     onSuccess: () => {
-
+      
     }
     
   });

@@ -1,11 +1,11 @@
 import styled from 'styled-components';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 // import { HiPencil, HiTrash, HiSquare2Stack } from 'react-icons/hi2';
 // import Menus from '../../ui/Menus';
 // import Modal from '../../ui/Modal';
 // import ConfirmDelete from '../../ui/ConfirmDelete';
-
 import { formatCurrency } from '../../utils/helpers';
-// import { useDeleteCabin } from './useDeleteCabin';
+import { deleteCabin } from '../../services/apiCabins';
 // import { useCreateCabin } from './useCreateCabin';
 // import CreateCabinForm from './CreateCabinForm';
 
@@ -52,7 +52,7 @@ const Discount = styled.div`
 
 function CabinRow({ cabin }) {
   const {
-  
+    id: cabinId,
     name,
     maxCapacity,
     regularPrice,
@@ -74,6 +74,12 @@ function CabinRow({ cabin }) {
   //     description,
   //   });
   // }
+  const queryClient = useQueryClient();
+  const { isLoading: isDeleting, mutate } = useMutation({
+    mutationFn: deleteCabin,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['cabins'] }),
+   
+  });
 
   return (
     <TableRow>
@@ -82,7 +88,9 @@ function CabinRow({ cabin }) {
       <div>fit up {maxCapacity}</div>
       <Price>{formatCurrency(regularPrice)}</Price>
       <Discount>{formatCurrency(discount)}</Discount>
-      <button>Delete</button>
+      <button onClick={() => mutate(cabinId)} disabled={isDeleting}>
+        Delete
+      </button>
       {/* <Menus>
         <Menus.Item icon={<HiPencil />} to={`/cabins/${cabinId}`}>
           Edit

@@ -1,13 +1,7 @@
-import styled from 'styled-components';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-// import { HiPencil, HiTrash, HiSquare2Stack } from 'react-icons/hi2';
-// import Menus from '../../ui/Menus';
-// import Modal from '../../ui/Modal';
-// import ConfirmDelete from '../../ui/ConfirmDelete';
-import { formatCurrency } from '../../utils/helpers';
-import { deleteCabin } from '../../services/apiCabins';
-// import { useCreateCabin } from './useCreateCabin';
-// import CreateCabinForm from './CreateCabinForm';
+import styled from "styled-components";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { formatCurrency } from "../../utils/helpers";
+import { deleteCabin } from "../../services/apiCabins";
 
 // v1
 const TableRow = styled.div`
@@ -36,16 +30,16 @@ const Cabin = styled.div`
   font-size: 1.6rem;
   font-weight: 600;
   color: var(--color-grey-600);
-  font-family: 'Sono';
+  font-family: "Sono";
 `;
 
 const Price = styled.div`
-  font-family: 'Sono';
+  font-family: "Sono";
   font-weight: 600;
 `;
 
 const Discount = styled.div`
-  font-family: 'Sono';
+  font-family: "Sono";
   font-weight: 500;
   color: var(--color-green-700);
 `;
@@ -58,27 +52,14 @@ function CabinRow({ cabin }) {
     regularPrice,
     discount,
     image,
-    
   } = cabin;
 
-  // const { mutate: deleteCabin, isLoading: isDeleting } = useDeleteCabin();
-  // const { mutate: createCabin } = useCreateCabin();
+ const {isLoading: isDeleting, mutate} = useMutation({
+    mutationFn: (id) => deleteCabin(id),
+    onSuccess: () => {
 
-  // function handleDuplicate() {
-  //   createCabin({
-  //     name: `${name} duplicate`,
-  //     maxCapacity,
-  //     regularPrice,
-  //     discount,
-  //     image,
-  //     description,
-  //   });
-  // }
-  const queryClient = useQueryClient();
-  const { isLoading: isDeleting, mutate } = useMutation({
-    mutationFn: deleteCabin,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['cabins'] }),
-   
+    }
+    
   });
 
   return (
@@ -91,33 +72,6 @@ function CabinRow({ cabin }) {
       <button onClick={() => mutate(cabinId)} disabled={isDeleting}>
         Delete
       </button>
-      {/* <Menus>
-        <Menus.Item icon={<HiPencil />} to={`/cabins/${cabinId}`}>
-          Edit
-        </Menus.Item>
-        <Menus.Item icon={<HiSquare2Stack />} onClick={handleDuplicate}>
-          Duplicate
-        </Menus.Item>
-        <Menus.Item
-          icon={<HiTrash />}
-          onClick={() => setIsConfirmDeleteOpen(true)}
-        >
-          Delete
-        </Menus.Item>
-      </Menus> */}
-      {/* <Modal
-        isOpen={isConfirmDeleteOpen}
-        onClose={() => setIsConfirmDeleteOpen(false)}
-      >
-        <ConfirmDelete
-          title="Are you sure you want to delete this cabin?"
-          message="This action cannot be undone."
-          onCancel={() => setIsConfirmDeleteOpen(false)}
-          onConfirm={() => deleteCabin(cabinId)}
-          isLoading={isDeleting}
-        />
-      </Modal> */}
-      
     </TableRow>
   );
 }
